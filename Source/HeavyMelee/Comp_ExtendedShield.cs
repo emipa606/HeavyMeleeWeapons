@@ -89,12 +89,11 @@ public class Comp_ExtendedShield : ThingComp
         var map = eq.Map;
         var cell = parent.Position;
         var i = eq.Rotation.AsInt;
-        //Log.Warning("Valid Equiper");
         foreach (var offset in DirectionalCheckVector3[i])
         {
-            foreach (var t in map.thingGrid.ThingsAt(offset + cell)) //Log.Warning("t is " + t);
+            foreach (var t in map.thingGrid.ThingsAt(offset + cell))
             {
-                if (t is Projectile p && !(bool)LandedAccess.GetValue(p) && p.Faction != eq.Faction)
+                if (t is Projectile p && !(bool)(LandedAccess.GetValue(p) ?? false) && p.Faction != eq.Faction)
                 {
                     ImpactAccess.Invoke(p, [eq]);
                 }

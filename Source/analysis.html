@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Heavy Melee Weapons (Continued) analysis</title>
+</head>
+<body>
+<h1>Heavy Melee Weapons (Continued) analysis</h1>
+<h3 id="recommendations">Recommendations</h3>
+<h4 id="optimize-explosioncellstohit-method">1. Optimize <code>ExplosionCellsToHit</code> Method</h4>
+<p><strong>Title:</strong> Optimize Explosion Cells Calculation
+<strong>Implementation Idea:</strong> Cache the results of the explosion cells calculation to avoid recalculating them repeatedly if the method is called frequently.
+<strong>Confidence:</strong> High
+<strong>Source:</strong> Semantic summary (no Trello card)</p>
+<pre><code class="language-csharp">public class DamageWorker_Flame_30Degrees : DamageWorker
+{
+    private List&lt;IntVec3&gt; cachedExplosionCells;
+
+    public override IEnumerable&lt;IntVec3&gt; ExplosionCellsToHit(Thing thing, IntVec3 center, float radius, IntVec3 root, Map map)
+    {
+        if (cachedExplosionCells == null)
+        {
+            cachedExplosionCells = base.ExplosionCellsToHit(thing, center, radius, root, map).ToList();
+        }
+        return cachedExplosionCells;
+    }
+}
+</code></pre>
+<h4 id="add-null-check-in-postexposedata">2. Add Null Check in <code>PostExposeData</code></h4>
+<p><strong>Title:</strong> Add Null Check in <code>PostExposeData</code>
+<strong>Implementation Idea:</strong> Ensure that <code>PostExposeData</code> handles null values gracefully to prevent potential runtime errors.
+<strong>Confidence:</strong> Medium
+<strong>Source:</strong> Semantic summary (no Trello card)</p>
+<pre><code class="language-csharp">public class CompPsychicShock : ThingComp
+{
+    public override void PostExposeData()
+    {
+        base.PostExposeData();
+        // Add null check here
+        if (this.parent != null)
+        {
+            Scribe_Values.Look(ref someField, &quot;someFieldName&quot;);
+        }
+    }
+}
+</code></pre>
+<h4 id="use-nameof-for-string-references">3. Use <code>nameof</code> for String References</h4>
+<p><strong>Title:</strong> Use <code>nameof</code> for String References
+<strong>Implementation Idea:</strong> Replace hardcoded strings with <code>nameof</code> to improve code maintainability and reduce errors.
+<strong>Confidence:</strong> Low
+<strong>Source:</strong> Semantic summary (no Trello card)</p>
+<pre><code class="language-csharp">public class CompProperties_GravityLanceExplode : CompProperties
+{
+    public CompProperties_GravityLanceExplode()
+    {
+        compClass = typeof(CompGravityLanceExplode);
+    }
+}
+</code></pre>
+<p>These suggestions aim to improve the performance, reliability, and maintainability of the mod. Each recommendation is based on the provided code context and aims to address potential issues or improve existing code.</p>
+
+</body>
+</html>

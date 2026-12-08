@@ -37,14 +37,12 @@ public static class Harmony_ExosuitHeavyWeapon
         SA_HeavyWeaponHediffString.Add("TP_Combat_Exosuit_MK_C");
         SA_HeavyWeaponHediffString.Add("TP_Combat_Exosuit_MK_D");
 
-        //SA_HeavyWeaponHediffString.AddRange(ExosuitPatchLoaderDefOf.exosuitPatchLoader.CountAsExosuitHediff);
         foreach (var str in SA_HeavyWeaponHediffString)
         {
             var hdd = DefDatabase<HediffDef>.GetNamed(str, false);
             SA_HeavyWeaponableHediffDefs.Add(hdd);
         }
 
-        //SA_HeavyWeaponHediffString.AddRange(ExosuitPatchLoaderDefOf.exosuitPatchLoader.CountAsHeavyWeapon);
         SA_HeavyWeaponThingString.Add("HMW_MeleeWeapon_HeavyMonoSword");
         SA_HeavyWeaponThingString.Add("HMW_MeleeWeapon_FlameLance");
         SA_HeavyWeaponThingString.Add("HMW_MeleeWeapon_PsychicWarhammer");
@@ -55,36 +53,24 @@ public static class Harmony_ExosuitHeavyWeapon
         SA_HeavyWeaponThingString.Add("HMW_MeleeWeapon_PersonaFlameLance");
         SA_HeavyWeaponThingString.Add("HMW_MeleeWeapon_PersonaPsychicWarhammer");
         SA_HeavyWeaponThingString.Add("HMW_MeleeWeapon_PersonaZeusSword");
-        //SA_HeavyWeaponThingString.Add("HMW_GuardianShield");
 
         foreach (var str in SA_HeavyWeaponThingString)
         {
             var hdd = DefDatabase<ThingDef>.GetNamed(str, false);
-            if (hdd == null) //Log.Warning("Could not find the def of " + str);
+            if (hdd == null)
             {
                 continue;
             }
 
             SA_HeavyWeaponThingDefs.Add(hdd);
             var HW = hdd.GetModExtension<HeavyWeapon>();
-            if (HW == null)
-            {
-                //Log.Warning(str + " has no HeavyWeapon extention !");
-            }
-            else
+            if (HW != null)
             {
                 SA_HeavyWeaponExtentionInstances.Add(HW);
             }
         }
 
         var harmony = new Harmony("ExoHW.ExosuitHeavyWeapon");
-        //harmony.PatchAll();
-
-        //harmony.Patch(
-        //    AccessTools.Method(typeof(Patch_FloatMenuMakerMap.AddHumanlikeOrders_Fix), "CanEquip"),
-        //    null,
-        //    new HarmonyMethod(typeof(Harmony_ExosuitHeavyWeapon), nameof(CanEquipPostFix)));
-
         harmony.Patch(
             AccessTools.Method(typeof(Pawn_EquipmentTracker), nameof(Pawn_EquipmentTracker.GetGizmos)),
             null,
@@ -112,8 +98,6 @@ public static class Harmony_ExosuitHeavyWeapon
             new HarmonyMethod(typeof(Harmony_ExosuitHeavyWeapon),
                 nameof(ThoughtWorker_IsCarryingRangedWeapon_CurrentStateInternal))
         );
-
-        //Harmony_YayoCombat_OversizedWeaponTranspiler.tryPatch_YC_OWT(harmony);
     }
 
     private static bool IsHeavyWeapon(ThingDef def)
@@ -288,19 +272,16 @@ public static class Harmony_ExosuitHeavyWeapon
             }
         }
 
-        //Log.Warning("Angle Calc " + checkVector2 + " / " + di.Angle);
         SA_PawnsCheck.Clear();
         SA_ConcurrencyErrorSafetyNet.Clear();
         var baseFaction = basePawn.Faction;
         _ = checkVector.ToIntVec3() + basePawn.Position;
-        //SA_PawnsCheck.AddRange(map.thingGrid.ThingsAt(iv3));
         for (var i = 0; i < 9; i++)
         {
             SA_PawnsCheck.AddRange(
                 map.thingGrid.ThingsAt(basePawn.Position + new IntVec3((i / 3) - 1, 0, (i % 3) - 1)));
         }
 
-        //SA_PawnsCheck.AddRange(map.thingGrid.ThingsAt(basePawn.Position));
         foreach (var thing in SA_PawnsCheck)
         {
             if (thing is not Pawn { apparel: not null } pawn || pawn.Faction != baseFaction || pawn.Downed)
@@ -337,12 +318,7 @@ public static class Harmony_ExosuitHeavyWeapon
 
         var amountNow = dinfo.Amount;
         foreach (var apparel in DefenderPawnShields(p, dinfo)
-                ) //int damage = Convert.ToInt32(Mathf.Min(amountNow, damageMe.HitPoints));
-            //damageMe.HitPoints -= damage;
-            //DamageInfo ddClone = new DamageInfo(dinfo);
-            //ddClone.SetAmount(damage);
-            //damageMe.TakeDamage(ddClone);
-            //amountNow -= damage;
+                )
         {
             var damageMe = (ShieldBeltExtended)apparel;
             if (!damageMe.CheckPreAbsorbDamage(dinfo))
@@ -354,7 +330,6 @@ public static class Harmony_ExosuitHeavyWeapon
             break;
         }
 
-        //dinfo.SetAmount(amountNow);
         if (amountNow != 0)
         {
             return true;

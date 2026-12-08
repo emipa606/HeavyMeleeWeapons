@@ -104,20 +104,27 @@ public class ShieldBeltExtended : Apparel_Shield
             return;
         }
 
-        if (ShieldState == ShieldState.Resetting)
+        switch (ShieldState)
         {
-            ticksToReset--;
-            if (ticksToReset <= 0)
+            case ShieldState.Resetting:
             {
-                Reset();
+                ticksToReset--;
+                if (ticksToReset <= 0)
+                {
+                    Reset();
+                }
+
+                break;
             }
-        }
-        else if (ShieldState == ShieldState.Active)
-        {
-            energy += EnergyGainPerTick;
-            if (energy > EnergyMax)
+            case ShieldState.Active:
             {
-                energy = EnergyMax;
+                energy += EnergyGainPerTick;
+                if (energy > EnergyMax)
+                {
+                    energy = EnergyMax;
+                }
+
+                break;
             }
         }
     }
@@ -154,7 +161,7 @@ public class ShieldBeltExtended : Apparel_Shield
         return true;
     }
 
-    public void KeepDisplaying()
+    private void KeepDisplaying()
     {
         lastKeepDisplayTick = Find.TickManager.TicksGame;
     }

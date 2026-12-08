@@ -84,4 +84,4 @@ PackageId:Pitchstone.Heavy Melee Weapons
 
  
 
-[![Image](https://img.shields.io/github/v/release/emipa606/HeavyMeleeWeapons?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2932628115) | tags: sizeable swords
+[![Image](https://img.shields.io/github/v/release/emipa606/HeavyMeleeWeapons?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2932628115) | sizeable swords
